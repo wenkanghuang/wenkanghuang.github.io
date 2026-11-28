@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-11-29 — 补录期刊分区
+
+- `PAPER-008` 在 2026 年发布的 JCR 中为环境科学 Q2，在中科院 2025 年升级版中为环境科学与生态学大类四区。[Frontiers 期刊指标](https://www.frontiersin.org/about/impact) · [中科院历史分区公开查询](https://www.ablesci.com/journal/detail?id=DbVzkD)
+- `PAPER-009` 的考古学类别 JIF 分区为 N/A，在中科院 2025 年升级版中为历史学大类二区。[Clarivate 分区规则](https://clarivate.com/academia-government/blog/2024-journal-citation-reports-changes-in-journal-impact-factor-category-rankings-to-enhance-transparency-and-inclusivity/) · [期刊分区公开查询](https://www.ablesci.com/journal/detail?id=5jm7jp)
+- 中科院文献情报中心自 2026 年起停止更新期刊分区表。[官方声明](https://las.cas.cn/news/tzgg/202603/t20260327_8178738.html)
+
 ## 2026-11-28 — 更新投稿动态
 
 - `PAPER-003` 转投 npj Heritage Science，当前为同行评审中。

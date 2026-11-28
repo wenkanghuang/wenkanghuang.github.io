@@ -298,9 +298,9 @@
       "year": null,
       "status": "under-review",
       "statusLabel": "编辑处理中",
-      "authorRole": "",
-      "authorRoleLabel": "",
-      "authorPosition": "",
+      "authorRole": "second",
+      "authorRoleLabel": "SECOND AUTHOR",
+      "authorPosition": "第二作者",
       "authors": [],
       "rankings": {
         "jcr": "",

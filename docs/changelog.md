@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-11-28 — 更新投稿动态
+
+- `PAPER-003` 转投 npj Heritage Science，当前为同行评审中。
+- `PAPER-005` 更新为返修中，保留原有条目。
+- 新增 `PAPER-008`（Frontiers in Environmental Science，编辑任务中）和 `PAPER-009`（Journal of Archaeological Science: Reports，编辑处理中）。
+
 ## 2026-11-06 — 科研卡片文字与加载速度优化
 
 - 加粗并放大科研卡片左上角的期刊名称，保持单行省略。

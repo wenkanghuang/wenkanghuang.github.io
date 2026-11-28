@@ -1,4 +1,4 @@
-const ASSET_VERSION = "20261106-3";
+const ASSET_VERSION = "20261128-1";
 const DATA_PATHS = {
   profile: `data/profile.json?v=${ASSET_VERSION}`,
   research: `data/research.json?v=${ASSET_VERSION}`,
@@ -96,15 +96,17 @@ function renderResearch() {
 function renderPaperCard(paper) {
   const rankings = getPaperRankingLabels(paper);
   const hasImage = Boolean(paper.coverImage);
-  const media = hasImage ? `<span class="card-media"><img src="${escapeHtml(versionedAsset(paper.coverImage))}" alt="${escapeHtml(paper.coverAlt || paper.title)}" loading="lazy" decoding="async"><span class="card-overlay">${escapeHtml(valueOr(paper.authorPosition, paper.authorRoleLabel))}</span></span>` : "";
+  const authorPosition = valueOr(paper.authorPosition, paper.authorRoleLabel || "");
+  const media = hasImage ? `<span class="card-media"><img src="${escapeHtml(versionedAsset(paper.coverImage))}" alt="${escapeHtml(paper.coverAlt || paper.title)}" loading="lazy" decoding="async"><span class="card-overlay">${escapeHtml(authorPosition)}</span></span>` : "";
   const kickerLabel = hasImage
     ? `<span>${escapeHtml(valueOr(paper.journal))}</span>`
-    : `<strong class="card-author-position">${escapeHtml(valueOr(paper.authorPosition, paper.authorRoleLabel))}</strong>`;
+    : authorPosition ? `<strong class="card-author-position">${escapeHtml(authorPosition)}</strong>` : "";
   const rankingMarkup = rankings.length ? `<span class="card-rankings">${rankings.map(label => `<span>${escapeHtml(label)}</span>`).join("")}</span>` : "";
+  const kicker = kickerLabel || rankingMarkup ? `<div class="card-kicker">${kickerLabel}${rankingMarkup}</div>` : "";
   const progress = hasImage ? "" : renderPaperProgress(paper);
   const contribution = paper.contribution ? `<p><strong>个人贡献：</strong>${escapeHtml(paper.contribution)}</p>` : "";
   return `<article class="work-card${hasImage ? "" : " work-card-no-image"}" data-id="${escapeHtml(paper.id)}">
-    <div class="card-kicker">${kickerLabel}${rankingMarkup}</div>
+    ${kicker}
     <button class="card-open" type="button" data-id="${escapeHtml(paper.id)}" aria-label="查看论文：${escapeHtml(paper.title)}">
       ${media}<span class="card-body"><h3>${escapeHtml(valueOr(paper.title))}</h3>${progress}${contribution}</span>
     </button>
@@ -191,15 +193,20 @@ function openStats(type) {
   $("#stats-popover-label").textContent = "科研成果统计";
   $("#stats-popover-title").textContent = definition.title;
   $("#stats-popover-content").innerHTML = definition.items.length
-    ? definition.items.map(item => definition.kind === "paper"
-      ? `<article class="stats-item"><h4>${escapeHtml(valueOr(item.title))}</h4><p><strong class="stats-author-position">${escapeHtml(valueOr(item.authorPosition, item.authorRoleLabel))}</strong><span>${escapeHtml([item.journal, ...getPaperRankingLabels(item)].filter(Boolean).join(" · "))}</span></p></article>`
-      : renderProjectStatsItem(item)).join("")
+    ? definition.items.map(definition.kind === "paper" ? renderPaperStatsItem : renderProjectStatsItem).join("")
     : `<p class="stats-empty">${escapeHtml(definition.empty)}</p>`;
   $("#stats-backdrop").hidden = false;
   $("#stats-popover").classList.add("is-open");
   $("#stats-popover").setAttribute("aria-hidden", "false");
   document.body.classList.add("stats-open");
   $("#stats-close").focus();
+}
+
+function renderPaperStatsItem(paper) {
+  const authorPosition = valueOr(paper.authorPosition, paper.authorRoleLabel || "");
+  const author = authorPosition ? `<strong class="stats-author-position">${escapeHtml(authorPosition)}</strong>` : "";
+  const details = [paper.journal, ...getPaperRankingLabels(paper)].filter(Boolean).join(" · ");
+  return `<article class="stats-item"><h4>${escapeHtml(valueOr(paper.title))}</h4><p>${author}<span>${escapeHtml(details)}</span></p></article>`;
 }
 
 function renderProjectStatsItem(item) {
